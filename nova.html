@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123927"><title>J.R Trainer — Nova plataforma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23123927'/%3E%3Ctext x='50' y='64' font-size='50' font-family='Georgia' text-anchor='middle' fill='%23fff'%3Ej.r%3C/text%3E%3C/svg%3E">
+<style>
+:root{--green:#123927;--green2:#285940;--orange:#ed8046;--cream:#f4f3ec;--white:#fff;--text:#1e3326;--muted:#758278;--line:#e4e9e0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px 16px;font-weight:700;background:var(--orange);color:white}button.secondary{background:#edf2e9;color:var(--green)}.shell{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.brandpanel{background:var(--green);color:white;padding:clamp(28px,6vw,78px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.brandpanel:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff1c;border-radius:50%;right:-150px;bottom:-170px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}.logo{font:700 45px Georgia;letter-spacing:-5px}.logo small{display:block;font:700 10px sans-serif;letter-spacing:3px;margin-top:3px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c5d9c8;font-weight:800}.brandpanel h1{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-2px;max-width:570px;margin:18px 0}.brandpanel h1 em{font-family:Georgia;font-weight:400;color:#f4b184}.brandpanel p{color:#d0dfd3;line-height:1.7;max-width:440px}.features{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.features span{border:1px solid #ffffff26;padding:9px 12px;border-radius:20px;font-size:12px;color:#e4eee5}.copyright{font-size:11px;color:#a8c0ad}.formpanel{display:grid;place-items:center;padding:25px}.authcard{width:min(430px,100%);background:white;padding:clamp(24px,4vw,42px);border-radius:24px;box-shadow:0 18px 50px #193b2610}.authcard .logo{color:var(--green);font-size:30px}.authcard .logo small{font-size:9px}.switch{display:flex;background:#f0f3ed;padding:4px;border-radius:12px;margin:28px 0 24px}.switch button{flex:1;background:transparent;color:var(--muted);padding:10px}.switch button.active{background:white;color:var(--green);box-shadow:0 2px 8px #183a2510}.authcard h2{font-size:28px;letter-spacing:-.8px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 22px}label{display:block;font-size:11px;font-weight:800;color:#526357;margin:15px 0 7px;letter-spacing:.5px}input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fcfdfb;outline:none}input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #28594014}.submit{width:100%;margin-top:22px}.feedback{min-height:18px;font-size:12px;color:#b85b30;margin-top:12px;line-height:1.5}.secure{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-top:20px}.secure:before{content:"";width:7px;height:7px;background:#5a9a69;border-radius:50%}
+@media(max-width:780px){.shell{grid-template-columns:1fr}.brandpanel{padding:24px 25px 28px;min-height:270px}.brandpanel h1{font-size:35px;margin:12px 0}.brandpanel p{font-size:13px;margin:8px 0}.features{margin-top:12px}.copyright{display:none}.formpanel{padding:22px 14px;align-items:start}.authcard{padding:25px;box-shadow:0 10px 30px #193b260b}.authcard h2{font-size:25px}}
+</style></head>
+<body>
+<div class="shell">
+<section class="brandpanel">
+<div class="logo">j.r<small>PERSONAL TRAINING</small></div>
+<div><div class="eyebrow">A tua gestão. Mais simples.</div><h1>Treina pessoas.<br><em>Transforma resultados.</em></h1><p>Uma nova experiência para gerir alunos, sessões, planos e pagamentos — num só espaço, com a identidade J.R.</p><div class="features"><span>Gestão de alunos</span><span>Agenda e sessões</span><span>Planos de treino</span><span>Pagamentos</span></div></div>
+<div class="copyright">J.R. Personal Training · Plataforma de gestão</div>
+</section>
+<section class="formpanel"><div class="authcard">
+<div class="logo">j.r<small>ÁREA DO TREINADOR</small></div>
+<div class="switch"><button id="loginTab" class="active" type="button" onclick="setMode('login')">Iniciar sessão</button><button id="registerTab" type="button" onclick="setMode('register')">Criar conta</button></div>
+<h2 id="formTitle">Bem-vindo de volta</h2><p class="sub" id="formSub">Entra na tua área privada para gerir o teu negócio.</p>
+<form id="authForm">
+<div id="nameWrap" hidden><label for="fullName">NOME</label><input id="fullName" autocomplete="name" placeholder="O teu nome"></div>
+<label for="email">EMAIL</label><input id="email" type="email" required autocomplete="email" placeholder="nome@email.com">
+<label for="password">PASSWORD</label><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres">
+<button class="submit" id="submitBtn" type="submit">Entrar na plataforma <span>→</span></button>
+</form><div class="feedback" id="feedback"></div><div class="secure">Acesso privado do treinador</div>
+</div></section></div>
+<script>
+let mode='login';function setMode(m){mode=m;document.getElementById('loginTab').classList.toggle('active',m==='login');document.getElementById('registerTab').classList.toggle('active',m==='register');document.getElementById('nameWrap').hidden=m==='login';document.getElementById('formTitle').textContent=m==='login'?'Bem-vindo de volta':'Criar a tua conta';document.getElementById('formSub').textContent=m==='login'?'Entra na tua área privada para gerir o teu negócio.':'Regista os teus dados para preparar o acesso à nova plataforma.';document.getElementById('submitBtn').innerHTML=m==='login'?'Entrar na plataforma →':'Criar conta →';document.getElementById('password').autocomplete=m==='login'?'current-password':'new-password';document.getElementById('feedback').textContent=''}
+document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('feedback').textContent='Interface nova criada. Para ativar autenticação real e guardar contas com segurança, é necessário ligar este projeto a uma base de dados/autenticação nova. Este formulário ainda não cria nem valida contas.'});
+</script></body></html>
