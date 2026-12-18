@@ -479,3 +479,8 @@ render=function(){jrRenderBeforePhoto();refreshTrainerHeaderPhoto()};
 #app .main #jrDock .docklabel{display:block!important;width:100%!important;max-width:70px!important;padding:0!important;margin:0!important;color:inherit!important;font-size:10px!important;font-weight:650!important;line-height:1.2!important;text-align:center!important;white-space:normal!important}
 @media(max-width:650px){#app .main #jrDock{gap:7px!important;padding:7px 2px 12px!important}#app .main #jrDock>button{flex-basis:62px!important;width:62px!important;min-width:62px!important;max-width:62px!important;min-height:54px!important}#app .main #jrDock .dockicon{width:27px!important;height:27px!important}#app .main #jrDock .docksvg svg{width:24px!important;height:24px!important}#app .main #jrDock .docklabel{font-size:9px!important;max-width:62px!important}}
 </style>
+
+<style id="jr-students-add-button-label">
+#view .sectionhead .toolbar button[onclick*="openModal('students')"]{font-size:0!important}
+#view .sectionhead .toolbar button[onclick*="openModal('students')"]::after{content:"Adicionar aluno";font-size:14px!important}
+</style>
