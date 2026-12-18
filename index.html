@@ -69,7 +69,8 @@ else if(section==='payments')v.innerHTML=listing('payments','Pagamentos',payment
 else if(section==='plans')v.innerHTML=listing('plans','Planos',plans);
 else if(section==='exercises')v.innerHTML=exerciseLibraryView();if(section==='exercises')hydrateExercisePhotos();
 else if(section==='messages')v.innerHTML=listing('messages','Mensagens',messages);
-else if(section==='availability')v.innerHTML=listing('availability','Disponibilidade dos alunos',availability);\nelse if(section==='myagenda')v.innerHTML=agendaView();
+else if(section==='availability')v.innerHTML=listing('availability','Disponibilidade dos alunos',availability);
+else if(section==='myagenda')v.innerHTML=agendaView();
 else if(section==='reports')v.innerHTML='<div class="stats"><div class="stat"><small>Alunos ativos</small><strong>'+students.filter(s=>s.active).length+'</strong></div><div class="stat"><small>Recebido</small><strong>'+money(payments.filter(p=>p.status==='Pago').reduce((a,p)=>a+Number(p.amount),0))+'</strong></div><div class="stat"><small>Por receber</small><strong>'+money(payments.filter(p=>p.status!=='Pago').reduce((a,p)=>a+Number(p.amount),0))+'</strong></div><div class="stat"><small>Sessões realizadas</small><strong>'+sessions.filter(s=>s.status==='Realizada').length+'</strong></div></div><div class="content card"><h2>Resumo financeiro e atividade</h2><p>Os valores são calculados a partir dos registos guardados na plataforma.</p>'+table('payments',payments)+'</div>'
 }
 function listing(type,title,data){return '<div class="sectionhead"><h2>'+title+' ('+data.length+')</h2><div class="toolbar"><input class="search" placeholder="Pesquisar…" oninput="filterRows(\''+type+'\',this.value)"><button onclick="openModal(\''+type+'\')">＋ Adicionar</button></div></div><div id="rows">'+table(type,data)+'</div>'}
