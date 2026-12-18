@@ -137,7 +137,30 @@ function editRow(t,id){openModal(t,({students,sessions,payments,plans,exercises,
 async function saveRow(e,t,id){e.preventDefault();let data=Object.fromEntries(new FormData(e.target));for(let k of ['active','unavailable'])if(k in data)data[k]=data[k]==='true';for(let k of ['frequency','duration_weeks','duration_minutes','amount','weekday','height_cm','weight_kg','monthly_fee','session_duration'])if(data[k])data[k]=Number(data[k]);if(t==='availability'&&data.weekday!==undefined)data.weekday=Number(data.weekday);if(t==='availability'&&!data.student_id)throw new Error('Seleciona um aluno antes de guardar a disponibilidade.');if(t==='plans'&&data.plan_data){try{data.plan_data=JSON.parse(data.plan_data)}catch{data.plan_data=data.plan_data.split('\\n').map(line=>({exercise:line}))}}if(t==='messages'&&data.sent_at==='')delete data.sent_at;if(t==='students'&&data.birth_date==='')delete data.birth_date;if(t==='students'&&data.start_date==='')delete data.start_date;if(t==='plans'&&data.start_date==='')delete data.start_date;if(t==='plans'&&data.end_date==='')delete data.end_date;if(t==='payments'&&data.paid_date==='')delete data.paid_date;data.trainer_id=user.id;try{await api(t,id?'PATCH':'POST',data,id?'?id=eq.'+id:'');await loadAll();closeModal();render()}catch(err){document.getElementById('modalStatus').textContent='Erro ao guardar: '+err.message}}
 async function deleteRow(t,id){if(!confirm('Queres mesmo apagar este registo?'))return;try{await api(t,'DELETE',null,'?id=eq.'+id);await loadAll();render()}catch(e){alert('Não foi possível apagar: '+e.message)}}
 function showLogin(msg=''){document.getElementById('app').style.display='none';document.getElementById('auth').style.display='grid';document.getElementById('loginError').textContent=msg}
-async function signIn(e){e.preventDefault();let b=document.querySelector('#loginForm button'),email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;b.disabled=true;b.textContent='A validar…';document.getElementById('loginError').textContent='';try{if(!SB||!KEY)throw Error('Configuração de ligação à base de dados em falta.');let r;try{r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password}),signal:AbortSignal.timeout(20000)})}catch(net){if(net.name==='TimeoutError')throw Error('O servidor demorou demasiado tempo a responder. Tenta novamente.');throw Error('Não foi possível contactar o servidor de autenticação. Verifica a ligação à internet e tenta novamente. ('+net.message+')')}let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error_description||d.msg||d.message||d.error||('Erro de autenticação HTTP '+r.status));if(!d.access_token||!d.user)throw Error('O servidor respondeu sem uma sessão válida. Tenta novamente.');token=d.access_token;user=d.user;sessionStorage.setItem('jr_access_token',token);sessionStorage.setItem('jr_user',JSON.stringify(user));document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';showApp();retryLoad()}catch(err){token='';user=null;sessionStorage.removeItem('jr_access_token');sessionStorage.removeItem('jr_user');showLogin('Não foi possível entrar: '+(err.message||'Erro desconhecido'))}finally{b.disabled=false;b.textContent='Entrar'}}
+async function signIn(e){
+ e.preventDefault();
+ const form=document.getElementById('loginForm'),b=form.querySelector('button'),email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value,error=document.getElementById('loginError');
+ if(!email||!password){error.textContent='Preenche o email e a password.';return}
+ b.disabled=true;b.textContent='A validar…';error.textContent='';
+ try{
+  if(!SB||!KEY)throw Error('Configuração de ligação à base de dados em falta.');
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+  let r,d;
+  try{r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password}),signal:controller.signal});d=await r.json().catch(()=>({}))}
+  catch(net){if(net.name==='AbortError')throw Error('Tempo de ligação esgotado (20 s). Confirma a internet e se o Supabase está disponível.');throw Error('Falha de ligação ao servidor: '+net.message)}
+  finally{clearTimeout(timeout)}
+  if(!r.ok){
+   const code=d.error_code||d.code||'',msg=d.error_description||d.msg||d.message||d.error||'';
+   if(r.status===400||r.status===401)throw Error('Email ou password incorretos, ou conta ainda não confirmada. ('+(msg||code||'HTTP '+r.status)+')');
+   if(r.status===429)throw Error('Demasiadas tentativas. Aguarda alguns minutos e tenta novamente.');
+   throw Error('Erro do servidor de autenticação (HTTP '+r.status+'): '+(msg||code||'sem detalhe'));
+  }
+  if(!d.access_token||!d.user)throw Error('O Supabase respondeu, mas não devolveu uma sessão válida.');
+  token=d.access_token;user=d.user;sessionStorage.setItem('jr_access_token',token);sessionStorage.setItem('jr_user',JSON.stringify(user));
+  document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';showApp();retryLoad();
+ }catch(err){token='';user=null;sessionStorage.removeItem('jr_access_token');sessionStorage.removeItem('jr_user');showLogin('Não foi possível entrar: '+(err.message||'Erro desconhecido'))}
+ finally{b.disabled=false;b.textContent='Entrar'}
+}
 document.getElementById('loginForm').addEventListener('submit',signIn);
 function boot(){token=sessionStorage.getItem('jr_access_token')||'';try{user=JSON.parse(sessionStorage.getItem('jr_user')||'null')}catch{user=null}if(!token||!user){showLogin();return}document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';const nav=document.getElementById('nav');if(nav){nav.replaceChildren();nav.onclick=null};const title=document.getElementById('pageTitle'),subtitle=document.getElementById('subtitle');if(title)title.textContent='J.R. PT Manager';if(subtitle)subtitle.textContent='A carregar dados…';retryLoad()}
 boot();
