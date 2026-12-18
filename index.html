@@ -5,10 +5,51 @@
 </style></head><body>
 <div class="wrap" id="login"><div class="shell"><aside class="brand"><div class="logo">j.r<small>PERSONAL TRAINING</small></div><div><span class="kicker" style="color:#f5b27c">A TUA EVOLUÇÃO COMEÇA AQUI</span><h2>Treino com<br><em>intenção.</em><br>Resultados<br>com método.</h2><p>Uma experiência de acompanhamento pessoal, organizada à tua maneira.</p></div><div class="foot">J.R. TRAINER · PLATAFORMA PRIVADA</div></aside><main class="panel"><div class="kicker">ÁREA EXCLUSIVA · ACESSO SEGURO</div><h1>Entra no teu<br><em>espaço de treino.</em></h1><p class="desc">A tua plataforma. O teu acompanhamento. Tudo num só lugar.</p><form id="loginForm"><div id="nameField" style="display:none"><label for="fullName">NOME COMPLETO</label><input id="fullName" type="text" autocomplete="name" placeholder="O teu nome"></div><label for="email">EMAIL</label><input id="email" type="email" autocomplete="username" placeholder="nome@exemplo.pt" required><label for="password">PALAVRA-PASSE</label><input id="password" type="password" autocomplete="current-password" placeholder="A tua palavra-passe" required><button type="submit" id="submitAuth">Entrar →</button></form><button class="secondary" id="signup" type="button" onclick="toggleSignup()">Criar conta de treinador</button><button class="text" id="reset">Esqueci-me da palavra-passe →</button><div class="status" id="status" role="status"></div><div class="foot" style="color:#9aa394;margin-top:20px">© J.R. TRAINER</div></main></div></div>
 <section class="dashboard" id="dashboard"><header class="dashhead"><div class="logo">j.r<small>TRAINER</small></div><h2 id="welcome">Olá!</h2><p>A tua plataforma de acompanhamento e gestão.</p></header><div class="tiles"><div class="tile">🗓️<b>Agenda</b><span>Marcações e próximas sessões</span></div><div class="tile">👥<b>Alunos</b><span>Perfis e acompanhamento</span></div><div class="tile">🏋️<b>Planos de treino</b><span>Criação e organização</span></div><div class="tile">📚<b>Biblioteca</b><span>Exercícios e recursos</span></div><div class="tile">💬<b>Mensagens</b><span>Comunicação com alunos</span></div><div class="tile">💶<b>Pagamentos</b><span>Controlo de mensalidades</span></div></div><p style="color:#788675;font-size:12px">Esta é a estrutura inicial. Os módulos de gestão ainda precisam de ser desenvolvidos e ligados à base de dados.</p><button id="logout" style="max-width:180px">Terminar sessão</button></section>
-<script>function toggleSignup(){var form=document.getElementById("nameField");var button=document.getElementById("signup");var submit=document.getElementById("submitAuth");var title=document.querySelector(".panel h1");var desc=document.querySelector(".desc");var reset=document.getElementById("reset");var statusBox=document.getElementById("status");var isOpen=form.style.display!=="block";form.style.display=isOpen?"block":"none";document.getElementById("fullName").required=isOpen;title.innerHTML=isOpen?"Cria a tua<br><em>conta de treinador.</em>":"Entra no teu<br><em>espaço de treino.</em>";desc.textContent=isOpen?"Preenche os teus dados para registar a conta.":"A tua plataforma. O teu acompanhamento. Tudo num só lugar.";submit.textContent=isOpen?"Registar conta →":"Entrar →";button.textContent=isOpen?"Voltar ao login":"Criar conta de treinador";reset.style.display=isOpen?"none":"block";statusBox.textContent="";}</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script>
+window.signupMode=false;
+function toggleSignup(){
+ const nameField=document.getElementById('nameField');
+ const button=document.getElementById('signup');
+ const submit=document.getElementById('submitAuth');
+ const title=document.querySelector('.panel h1');
+ const desc=document.querySelector('.desc');
+ const reset=document.getElementById('reset');
+ const statusBox=document.getElementById('status');
+ window.signupMode=!window.signupMode;
+ const open=window.signupMode;
+ nameField.style.display=open?'block':'none';
+ document.getElementById('fullName').required=open;
+ title.innerHTML=open?'Cria a tua<br><em>conta de treinador.</em>':'Entra no teu<br><em>espaço de treino.</em>';
+ desc.textContent=open?'Preenche os teus dados para registar a conta.':'A tua plataforma. O teu acompanhamento. Tudo num só lugar.';
+ submit.textContent=open?'Registar conta →':'Entrar →';
+ button.textContent=open?'Voltar ao login':'Criar conta de treinador';
+ reset.style.display=open?'none':'block';
+ statusBox.textContent='';
+}
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const URL='https://xfydklqnjvetunhjngff.supabase.co',KEY='sb_publishable_h72xL8tmmNcI7UzmETQLQQ_NoLrRp-H';const supabase=window.supabase.createClient(URL,KEY);const status=document.getElementById('status');function enter(user){document.getElementById('login').style.display='none';document.getElementById('dashboard').style.display='block';document.getElementById('welcome').textContent='Olá, '+(user.user_metadata?.full_name||user.email.split('@')[0])+' 👋'}
-let signupMode=false;
-document.getElementById('signup').addEventListener('click',function(){signupMode=!signupMode;document.getElementById('nameField').style.display=signupMode?'block':'none';document.getElementById('fullName').required=signupMode;document.querySelector('.panel h1').innerHTML=signupMode?'Cria a tua<br><em>conta de treinador.</em>':'Entra no teu<br><em>espaço de treino.</em>';document.querySelector('.desc').textContent=signupMode?'Preenche os teus dados para registar a conta.':'A tua plataforma. O teu acompanhamento. Tudo num só lugar.';document.getElementById('submitAuth').textContent=signupMode?'Registar conta →':'Entrar →';document.getElementById('signup').textContent=signupMode?'Voltar ao login':'Criar conta de treinador';document.getElementById('reset').style.display=signupMode?'none':'block';status.textContent='';});
-document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();status.textContent=signupMode?'A criar a conta…':'A validar os dados…';document.getElementById('submitAuth').disabled=true;try{let data,error;if(signupMode){if(password.value.length<8){status.textContent='A palavra-passe deve ter pelo menos 8 caracteres.';return}({data,error}=await supabase.auth.signUp({email:email.value.trim(),password:password.value,options:{data:{full_name:document.getElementById('fullName').value.trim(),role:'trainer'}}}));status.textContent=error?'Erro no registo: '+error.message:(data.session?(enter(data.user),'Conta criada com sucesso!'):'Conta criada. Confirma o email que recebeste para ativar o acesso.');}else{({data,error}=await supabase.auth.signInWithPassword({email:email.value.trim(),password:password.value}));status.textContent=error?'Falha no acesso: '+error.message:'';if(data.user)enter(data.user)}}catch(err){status.textContent='Erro de ligação. Tenta novamente.';console.error(err)}finally{document.getElementById('submitAuth').disabled=false}};
-document.getElementById('reset').onclick=async()=>{if(!email.value.trim()){status.textContent='Escreve o email primeiro.';return}const {error}=await supabase.auth.resetPasswordForEmail(email.value.trim());status.textContent=error?'Erro: '+error.message:'Se a conta existir, foi enviado um link de recuperação.'};document.getElementById('logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};supabase.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user)});
+const status=document.getElementById('status');
+const emailInput=document.getElementById('email');
+const passwordInput=document.getElementById('password');
+const fullNameInput=document.getElementById('fullName');
+const authButton=document.getElementById('submitAuth');
+function enter(user){document.getElementById('login').style.display='none';document.getElementById('dashboard').style.display='block';document.getElementById('welcome').textContent='Olá, '+(user.user_metadata?.full_name||user.email.split('@')[0])+' 👋'}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();status.textContent=window.signupMode?'A criar a conta…':'A validar os dados…';authButton.disabled=true;
+ try{
+  let data,error;
+  if(window.signupMode){
+   if(passwordInput.value.length<8){status.textContent='A palavra-passe deve ter pelo menos 8 caracteres.';return}
+   if(!fullNameInput.value.trim()){status.textContent='Introduz o teu nome completo.';return}
+   ({data,error}=await supabase.auth.signUp({email:emailInput.value.trim(),password:passwordInput.value,options:{data:{full_name:fullNameInput.value.trim(),role:'trainer'}}}));
+   status.textContent=error?'Erro no registo: '+error.message:(data.session?(enter(data.user),'Conta criada com sucesso!'):'Conta criada. Confirma o email que recebeste para ativar o acesso.'));
+  }else{
+   ({data,error}=await supabase.auth.signInWithPassword({email:emailInput.value.trim(),password:passwordInput.value}));
+   status.textContent=error?'Falha no acesso: '+error.message:'';
+   if(data.user)enter(data.user);
+  }
+ }catch(err){status.textContent='Erro de ligação ou configuração: '+(err.message||'tenta novamente');console.error(err)}
+ finally{authButton.disabled=false}
+});
+document.getElementById('reset').onclick=async()=>{if(!emailInput.value.trim()){status.textContent='Escreve o email primeiro.';return}const {error}=await supabase.auth.resetPasswordForEmail(emailInput.value.trim());status.textContent=error?'Erro: '+error.message:'Se a conta existir, foi enviado um link de recuperação.'};document.getElementById('logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};supabase.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user)});
 </script></body></html>
