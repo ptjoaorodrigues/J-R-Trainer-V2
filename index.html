@@ -67,7 +67,7 @@ else if(section==='students')v.innerHTML=listing('students','Alunos',students);
 else if(section==='sessions')v.innerHTML=listing('sessions','Agenda',sessions);
 else if(section==='payments')v.innerHTML=listing('payments','Pagamentos',payments);
 else if(section==='plans')v.innerHTML=listing('plans','Planos',plans);
-else if(section==='exercises')v.innerHTML=exerciseLibraryView();if(section==='exercises')hydrateExercisePhotos();
+else if(section==='exercises'){v.innerHTML=exerciseLibraryView();hydrateExercisePhotos()}
 else if(section==='messages')v.innerHTML=listing('messages','Mensagens',messages);
 else if(section==='availability')v.innerHTML=listing('availability','Disponibilidade dos alunos',availability);
 else if(section==='myagenda')v.innerHTML=agendaView();
