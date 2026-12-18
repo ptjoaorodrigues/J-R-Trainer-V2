@@ -38,5 +38,15 @@ function closeModal(){document.getElementById('modal').style.display='none'}
 function editRow(t,id){openModal(t,({students,sessions,payments,plans,exercises,messages,availability}[t]||[]).find(x=>x.id===id))}
 async function saveRow(e,t,id){e.preventDefault();let data=Object.fromEntries(new FormData(e.target));for(let k of ['active','unavailable'])if(k in data)data[k]=data[k]==='true';for(let k of ['frequency','duration_weeks','duration_minutes','amount','weekday'])if(data[k])data[k]=Number(data[k]);if(t==='plans'&&data.plan_data){try{data.plan_data=JSON.parse(data.plan_data)}catch{data.plan_data=data.plan_data.split('\\n').map(line=>({exercise:line}))}}data.trainer_id=user.id;try{await api(t,id?'PATCH':'POST',data,id?'?id=eq.'+id:'');await loadAll();closeModal();render()}catch(err){document.getElementById('modalStatus').textContent='Erro ao guardar: '+err.message}}
 async function deleteRow(t,id){if(!confirm('Queres mesmo apagar este registo?'))return;try{await api(t,'DELETE',null,'?id=eq.'+id);await loadAll();render()}catch(e){alert('Não foi possível apagar: '+e.message)}}
-document.getElementById('app').style.display='block';document.getElementById('nav').innerHTML=navItems.map(([id,ico,n])=>'<button class="'+(id===section?'active':'')+'" onclick="go(\\''+id+'\\')">'+ico+' <span class="txt">'+n+'</span></button>').join('');document.getElementById('pageTitle').textContent='J.R. PT Manager';document.getElementById('subtitle').textContent='A carregar dados…';document.getElementById('view').innerHTML='<div class="card"><h2>A carregar a plataforma…</h2><p>Se houver um erro de ligação, será apresentado aqui.</p></div>';loadAll().then(showApp).catch(err=>{document.getElementById('pageTitle').textContent='Erro ao carregar';document.getElementById('subtitle').textContent='A ligação à base de dados falhou';document.getElementById('view').innerHTML='<div class="card"><h2>Não foi possível carregar os dados</h2><p>'+String(err.message).replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p><p>Verifica a ligação e tenta novamente.</p><button onclick="retryLoad()">Tentar novamente</button></div>'});
+document.getElementById('app').style.display='block';
+document.getElementById('nav').innerHTML=navItems.map(([id,ico,n])=>'<button class="'+(id===section?'active':'')+'" data-section="'+id+'">'+ico+' <span class="txt">'+n+'</span></button>').join('');
+document.querySelectorAll('#nav button').forEach(btn=>btn.addEventListener('click',()=>go(btn.dataset.section)));
+document.getElementById('pageTitle').textContent='J.R. PT Manager';
+document.getElementById('subtitle').textContent='A carregar dados…';
+document.getElementById('view').innerHTML='<div class="card"><h2>A carregar a plataforma…</h2><p>A carregar os dados guardados.</p></div>';
+loadAll().then(showApp).catch(err=>{
+document.getElementById('pageTitle').textContent='Erro ao carregar';
+document.getElementById('subtitle').textContent='A ligação à base de dados falhou';
+document.getElementById('view').innerHTML='<div class="card"><h2>Não foi possível carregar os dados</h2><p>'+String(err.message).replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p><button onclick="retryLoad()">Tentar novamente</button></div>';
+});
 </script></body></html>
