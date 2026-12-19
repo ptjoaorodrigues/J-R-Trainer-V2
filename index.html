@@ -214,7 +214,7 @@ async function exportTrainingPlan(id){
  const w=window.open('','_blank');if(!w){alert('Safari bloqueou pop-ups. Permite pop-ups para este site e tenta novamente.');return}w.document.open();w.document.write(html);w.document.close();w.onload=()=>w.print()
 }
 function toggleBookingStudents(on){document.querySelectorAll(".booking-student").forEach(x=>{let label=x.closest("label");if(label&&label.style.display!=="none")x.checked=on})}
-function bookingWeekRange(){let now=new Date(),start=new Date(now);start.setHours(0,0,0,0);start.setDate(now.getDate()-((now.getDay()+6)%7));let end=new Date(start);end.setDate(start.getDate()+7);return {start,end}}
+function bookingWeekRange(){let now=new Date(),start=new Date(now);start.setHours(0,0,0,0);let daysUntilMonday=(8-now.getDay())%7;if(daysUntilMonday===0)daysUntilMonday=7;start.setDate(now.getDate()+daysUntilMonday);let end=new Date(start);end.setDate(start.getDate()+7);return {start,end}}
 function bookingStudentSessions(id){let {start,end}=bookingWeekRange();return sessions.filter(x=>String(x.student_id)===String(id)&&x.session_date&&new Date(x.session_date+"T12:00:00")>=start&&new Date(x.session_date+"T12:00:00")<end&&x.status!=="Cancelada").sort((a,b)=>(a.session_date+" "+(a.start_time||"")).localeCompare(b.session_date+" "+(b.start_time||"")))}
 function bookingScheduleText(id){let list=bookingStudentSessions(id);if(!list.length)return "Esta semana não tenho sessões agendadas contigo.";return list.map(x=>{let d=new Date(x.session_date+"T12:00:00");let day=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"][d.getDay()];return "📅 "+day+" – "+(x.start_time||"hora por confirmar")}).join("\\n")}
 function bookingAutoMessage(){prepareBookingWhatsApp()}
