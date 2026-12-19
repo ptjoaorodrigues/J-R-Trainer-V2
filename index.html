@@ -315,7 +315,7 @@ input,select,textarea{min-width:0;max-width:100%}
 </style>
 <script>
 function agendaView(){
- const today=new Date().toISOString().slice(0,10);
+ const now=new Date();const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
  const upcoming=sessions.filter(s=>s.session_date>=today).sort((a,b)=>(a.session_date+' '+a.start_time).localeCompare(b.session_date+' '+b.start_time));
  return '<div class="sectionhead"><div><h2>A minha agenda</h2><p style="color:var(--muted);font-size:13px;margin:6px 0">Sessões agendadas com os teus alunos, por data e hora.</p></div><div class="toolbar"><button onclick="go(\'sessions\')">＋ Agendar sessão</button></div></div><div class="content card"><h2>Próximas sessões</h2>'+table('sessions',upcoming)+'</div><div class="content card"><h2>Calendário de sessões</h2><div class="agenda-list">'+upcoming.map(s=>'<div class="agenda-item"><div class="agenda-date"><strong>'+fmtDate(s.session_date)+'</strong><span>'+safeText(s.start_time||'')+'</span></div><div class="agenda-info"><b>'+safeText(studentName(s.student_id))+'</b><span>'+safeText(s.session_type||'Personal Training')+' · '+safeText(s.location||'Local por definir')+'</span></div><span class="badge">'+safeText(s.status||'Agendada')+'</span><button class="light small" onclick="editRow(\'sessions\',\''+s.id+'\')">Editar</button></div>').join('')+'</div>';
 }
