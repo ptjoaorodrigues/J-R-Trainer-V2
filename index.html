@@ -59,7 +59,7 @@
 @media(max-width:650px){#app .main #jrDock{gap:10px!important;padding:8px 2px 12px!important}#jrDock>button{flex-basis:60px!important;width:60px!important;min-width:60px!important;max-width:60px!important}#jrDock .dockicon{width:28px!important;height:28px!important}#jrDock .docksvg svg{width:24px!important;height:24px!important}#jrDock .docklabel{font-size:9px!important;max-width:60px!important}}
 </style>
 </head><body>
-<div id="auth" style="display:grid"><form class="authbox" id="loginForm"><div class="logo">j.r<small>PT MANAGER</small></div><h1>Acesso do treinador</h1><p>Inicia sessão para carregar os teus dados protegidos.</p><label>Email</label><input id="loginEmail" type="email" required autocomplete="username"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button type="submit" id="loginButton" style="width:100%;margin-top:18px">Entrar</button><div class="loginerror" id="loginError" role="status" aria-live="polite"></div></form></div>
+<div id="auth" style="display:grid"><form class="authbox" id="loginForm"><div class="logo">j.r<small>PT MANAGER</small></div><h1>Acesso do treinador</h1><p>Inicia sessão para carregar os teus dados protegidos.</p><label>Email</label><input id="loginEmail" type="email" required autocomplete="username"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button type="button" id="loginButton" onclick="signIn(event)" style="width:100%;margin-top:18px">Entrar</button><div class="loginerror" id="loginError" role="status" aria-live="polite"></div></form></div>
 <div class="app" id="app" style="display:none"><header class="jr-header"><div class="jr-brand"><span class="jr-mark">j.r</span><span class="jr-brandname">TRAINER</span></div><div class="jr-profile-actions"><button class="jr-profile-button" type="button" onclick="section='tools';toolTab='profile';render();translateDock()" aria-label="Abrir perfil e ferramentas" title="Perfil e ferramentas"><span id="jrHeaderPhoto" class="jr-header-photo">j.r</span></button></div></header><main class="main"><nav class="jr-dock" id="jrDock"></nav><div id="view"></div></main></div>
 <div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Adicionar</h2><button class="light small" onclick="closeModal()">✕</button></div><form id="modalForm"></form><div class="status" id="modalStatus"></div></div></div>
 <script>
@@ -153,7 +153,7 @@ async function signIn(e){
 
  const form=document.getElementById('loginForm'),b=form.querySelector('button'),email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value,error=document.getElementById('loginError');
  if(!email||!password){error.textContent='Preenche o email e a password.';return}
- b.disabled=true;b.textContent='A validar…';error.textContent='A contactar o servidor de autenticação…';
+ b.disabled=true;b.textContent='A validar…';error.style.display='block';error.textContent='A contactar o servidor de autenticação…';
  try{
   if(!SB||!KEY)throw Error('Configuração de ligação à base de dados em falta.');
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
@@ -173,7 +173,7 @@ async function signIn(e){
  }catch(err){token='';user=null;sessionStorage.removeItem('jr_access_token');sessionStorage.removeItem('jr_user');showLogin('Não foi possível entrar: '+(err.message||'Erro desconhecido'))}
  finally{b.disabled=false;b.textContent='Entrar'}
 }
-document.getElementById('loginForm').addEventListener('submit',signIn);
+document.getElementById('loginForm').addEventListener('submit',signIn);\ndocument.getElementById('loginButton').addEventListener('click',signIn);
 // O login usa o evento submit controlado por JavaScript para evitar recarregamento HTML.
 function boot(){token=sessionStorage.getItem('jr_access_token')||'';try{user=JSON.parse(sessionStorage.getItem('jr_user')||'null')}catch{user=null}if(!token||!user){showLogin();return}document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';const nav=document.getElementById('nav');if(nav){nav.replaceChildren();nav.onclick=null};const title=document.getElementById('pageTitle'),subtitle=document.getElementById('subtitle');if(title)title.textContent='J.R. PT Manager';if(subtitle)subtitle.textContent='A carregar dados…';retryLoad()}
 boot();
